@@ -1,0 +1,118 @@
+{% extends 'base.html' %}
+{% block title %}{{ hero.name }} — Overwatch Hero Hub{% endblock %}
+
+{% block content %}
+<nav aria-label="breadcrumb" class="mb-3">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{{ url_for('main.index') }}">Главная</a></li>
+        <li class="breadcrumb-item"><a href="{{ url_for('heroes.index') }}">Герои</a></li>
+        <li class="breadcrumb-item active">{{ hero.name }}</li>
+    </ol>
+</nav>
+
+<div class="row g-4">
+    <!-- Left: image + stats -->
+    <div class="col-md-4 col-lg-3">
+        <div class="card shadow border-0 text-center">
+            {% if hero.image_url %}
+            <img src="{{ hero.image_url }}" class="card-img-top hero-detail-img" alt="{{ hero.name }}">
+            {% else %}
+            <div class="hero-detail-img hero-placeholder d-flex align-items-center justify-content-center">
+                <i class="bi bi-person-fill text-secondary" style="font-size:5rem"></i>
+            </div>
+            {% endif %}
+            <div class="card-body">
+                <h3 class="fw-bold">{{ hero.name }}</h3>
+                <span class="badge fs-6 role-badge-{{ hero.role.value.lower() }} mb-2">{{ hero.role.value }}</span>
+                <div class="mb-3">
+                    {% for i in range(1,6) %}
+                    <i class="bi bi-star{% if i <= hero.difficulty %}-fill text-warning{% else %} text-muted{% endif %}"></i>
+                    {% endfor %}
+                    <span class="text-muted small ms-1">Сложность {{ hero.difficulty }}/5</span>
+                </div>
+                <!-- Stats -->
+                <ul class="list-group list-group-flush text-start">
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span><i class="bi bi-heart-fill text-danger me-2"></i>Здоровье</span>
+                        <strong>{{ hero.health }}</strong>
+                    </li>
+                    {% if hero.armor %}
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span><i class="bi bi-shield-fill text-primary me-2"></i>Броня</span>
+                        <strong>{{ hero.armor }}</strong>
+                    </li>
+                    {% endif %}
+                    {% if hero.shield %}
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span><i class="bi bi-shield-shaded text-info me-2"></i>Щит</span>
+                        <strong>{{ hero.shield }}</strong>
+                    </li>
+                    {% endif %}
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span><i class="bi bi-heart-pulse text-success me-2"></i>Всего HP</span>
+                        <strong>{{ hero.health + hero.armor + hero.shield }}</strong>
+                    </li>
+                </ul>
+            </div>
+            <div class="card-footer bg-transparent d-flex flex-column gap-2 p-3">
+                <!-- Add to team builder (session) -->
+                <form action="{{ url_for('teams.builder_add', hero_id=hero.id) }}" method="post">
+                    <button type="submit" class="btn btn-warning w-100">
+                        <i class="bi bi-people-fill me-1"></i>В конструктор
+                    </button>
+                </form>
+                {% if current_user.is_authenticated %}
+                <form action="{{ url_for('favorites.add', hero_id=hero.id) }}" method="post">
+                    <button type="submit" class="btn btn-outline-secondary w-100">
+                        <i class="bi bi-star-fill me-1"></i>В избранное
+                    </button>
+                </form>
+                {% endif %}
+                {% if current_user.is_authenticated and current_user.is_admin() %}
+                <a href="{{ url_for('admin.hero_edit', hero_id=hero.id) }}" class="btn btn-outline-warning w-100">
+                    <i class="bi bi-pencil-fill me-1"></i>Редактировать
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Right: description + abilities -->
+    <div class="col-md-8 col-lg-9">
+        <div class="card shadow border-0 mb-4">
+            <div class="card-body">
+                <h4 class="fw-bold mb-3">Описание</h4>
+                <p class="text-muted">{{ hero.description }}</p>
+            </div>
+        </div>
+
+        <div class="card shadow border-0">
+            <div class="card-body">
+                <h4 class="fw-bold mb-3">Способности</h4>
+                {% if abilities %}
+                <div class="row g-3">
+                    {% for ability in abilities %}
+                    <div class="col-md-6">
+                        <div class="card h-100 ability-card ability-{{ ability.type.value.lower() }}">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                    <h6 class="fw-bold mb-0">{{ ability.name }}</h6>
+                                    <span class="badge ability-badge-{{ ability.type.value.lower() }}">{{ ability.type.value }}</span>
+                                </div>
+                                <p class="small text-muted mb-2">{{ ability.description }}</p>
+                                {% if ability.cooldown %}
+                                <span class="badge bg-secondary"><i class="bi bi-clock me-1"></i>{{ ability.cooldown }}с</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <p class="text-muted">Способности не добавлены.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

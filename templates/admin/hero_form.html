@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+{% block title %}{% if action == 'create' %}Добавить героя{% else %}Редактировать: {{ hero.name }}{% endif %} — Admin{% endblock %}
+
+{% block content %}
+<nav aria-label="breadcrumb" class="mb-3">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{{ url_for('admin.index') }}">Администратор</a></li>
+        <li class="breadcrumb-item"><a href="{{ url_for('admin.heroes_list') }}">Герои</a></li>
+        <li class="breadcrumb-item active">{% if action == 'create' %}Новый герой{% else %}Редактировать{% endif %}</li>
+    </ol>
+</nav>
+
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-7">
+        <div class="card shadow border-0">
+            <div class="card-header ow-card-header fw-bold">
+                {% if action == 'create' %}
+                <i class="bi bi-plus-circle me-2"></i>Добавить нового героя
+                {% else %}
+                <i class="bi bi-pencil-fill me-2"></i>Редактировать: {{ hero.name }}
+                {% endif %}
+            </div>
+            <div class="card-body p-4">
+                <form method="post">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Имя героя *</label>
+                            <input type="text" name="name" class="form-control"
+                                   value="{{ hero.name if hero.name else '' }}"
+                                   required minlength="2" maxlength="50">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label fw-semibold">Роль *</label>
+                            <select name="role" class="form-select" required>
+                                {% for role in roles %}
+                                <option value="{{ role.value }}"
+                                    {% if (hero.role.value if hero.role else '') == role.value %}selected{% endif %}>
+                                    {{ role.value }}
+                                </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label fw-semibold">Сложность (1-5) *</label>
+                            <select name="difficulty" class="form-select" required>
+                                {% for i in range(1,6) %}
+                                <option value="{{ i }}"
+                                    {% if (hero.difficulty if hero.difficulty else 1) == i %}selected{% endif %}>
+                                    {{ i }} ★
+                                </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-semibold">Описание *</label>
+                            <textarea name="description" class="form-control" rows="4"
+                                      required minlength="10" maxlength="1000">{{ hero.description if hero.description else '' }}</textarea>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Здоровье (1-2000)</label>
+                            <input type="number" name="health" class="form-control"
+                                   value="{{ hero.health if hero.health else 200 }}" min="1" max="2000">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Броня</label>
+                            <input type="number" name="armor" class="form-control"
+                                   value="{{ hero.armor if hero.armor else 0 }}" min="0" max="1000">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Щит</label>
+                            <input type="number" name="shield" class="form-control"
+                                   value="{{ hero.shield if hero.shield else 0 }}" min="0" max="1000">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-semibold">URL изображения</label>
+                            <input type="url" name="image_url" class="form-control"
+                                   value="{{ hero.image_url if hero.image_url else '' }}"
+                                   placeholder="https://...">
+                            <div class="form-text">Прямая ссылка на изображение героя (PNG/JPG)</div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex gap-2 mt-4">
+                        <button type="submit" class="btn btn-warning flex-fill fw-bold">
+                            {% if action == 'create' %}
+                            <i class="bi bi-plus-lg me-1"></i>Создать героя
+                            {% else %}
+                            <i class="bi bi-save-fill me-1"></i>Сохранить изменения
+                            {% endif %}
+                        </button>
+                        <a href="{{ url_for('admin.heroes_list') }}" class="btn btn-outline-secondary">Отмена</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

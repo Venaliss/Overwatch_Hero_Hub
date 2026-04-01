@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}О проекте — Overwatch Hero Hub{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <h2 class="fw-bold mb-4">О проекте</h2>
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4">
+                <h5 class="fw-bold">Overwatch Hero Hub</h5>
+                <p class="text-muted">Веб-приложение для просмотра информации о героях Overwatch, создания и сохранения командных сборок.</p>
+                <hr>
+                <h6 class="fw-bold">Технологии</h6>
+                <ul class="text-muted">
+                    <li>Python + Flask (MVC, Blueprints)</li>
+                    <li>SQLAlchemy + Flask-Migrate (Code First, Migrations)</li>
+                    <li>Flask-Login + Flask-Bcrypt (Аутентификация и авторизация)</li>
+                    <li>Bootstrap 5 (Mobile-friendly)</li>
+                    <li>Session, Cookies, Query String (управление состоянием)</li>
+                </ul>
+                <hr>
+                <h6 class="fw-bold">Роли</h6>
+                <ul class="text-muted">
+                    <li><strong>Гость</strong> — просмотр героев, конструктор команд (без сохранения)</li>
+                    <li><strong>Пользователь</strong> — сохранение команд, избранное</li>
+                    <li><strong>Администратор</strong> — CRUD героев, управление контентом</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

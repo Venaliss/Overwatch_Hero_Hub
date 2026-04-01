@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% block title %}Регистрация — Overwatch Hero Hub{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+        <div class="card shadow border-0 mt-4">
+            <div class="card-body p-4">
+                <h3 class="fw-bold text-center mb-4">
+                    <i class="bi bi-person-plus-fill text-warning me-2"></i>Регистрация
+                </h3>
+                <form method="post" action="{{ url_for('account.register') }}">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Имя пользователя</label>
+                        <input type="text" name="username" class="form-control"
+                               value="{{ username }}" required minlength="3" maxlength="80">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Email</label>
+                        <input type="email" name="email" class="form-control"
+                               value="{{ email }}" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Пароль</label>
+                        <div class="input-group">
+                            <input type="password" name="password" id="regPassword"
+                                   class="form-control" required minlength="6">
+                            <button class="btn btn-outline-secondary" type="button"
+                                    onclick="togglePassword('regPassword', this)" tabindex="-1">
+                                <i class="bi bi-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">Повторите пароль</label>
+                        <div class="input-group">
+                            <input type="password" name="confirm_password" id="regConfirm"
+                                   class="form-control" required minlength="6">
+                            <button class="btn btn-outline-secondary" type="button"
+                                    onclick="togglePassword('regConfirm', this)" tabindex="-1">
+                                <i class="bi bi-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-warning w-100 fw-bold">Зарегистрироваться</button>
+                </form>
+                <hr>
+                <p class="text-center mb-0" style="color:var(--text-muted)">
+                    Уже есть аккаунт? <a href="{{ url_for('account.login') }}" style="color:var(--ow-orange)">Войти</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function togglePassword(fieldId, btn) {
+    const field = document.getElementById(fieldId);
+    const icon  = btn.querySelector('i');
+    if (field.type === 'password') {
+        field.type = 'text';
+        icon.className = 'bi bi-eye-slash';
+    } else {
+        field.type = 'password';
+        icon.className = 'bi bi-eye';
+    }
+}
+</script>
+{% endblock %}

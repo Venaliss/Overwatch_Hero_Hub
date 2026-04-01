@@ -1,0 +1,280 @@
+/* ═══════════════════════════════════════════════
+   Overwatch Hero Hub — Custom Styles
+   ═══════════════════════════════════════════════ */
+
+:root {
+  --ow-orange: #f99e1a;
+  --ow-dark:   #1a1c2e;
+  --ow-darker: #12131f;
+  --ow-card-bg:#1e2133;
+  --ow-border: #3a3f60;
+  --text-main: #e8ecff;
+  --text-muted:#9aa0c4;
+}
+
+/* ── Base ─────────────────────────────────────── */
+body {
+  background-color: var(--ow-darker);
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.text-muted, .text-secondary { color: var(--text-muted) !important; }
+p, li, dd, td, th, label, .form-text { color: var(--text-main); }
+small, .small { color: var(--text-muted); }
+h1,h2,h3,h4,h5,h6 { color: #ffffff; }
+main.container { flex: 1; }
+
+/* ── Navbar ───────────────────────────────────── */
+.ow-navbar {
+  background: var(--ow-dark) !important;
+  border-bottom: 2px solid var(--ow-orange);
+}
+.ow-logo    { font-size:1.4rem; color:var(--ow-orange); }
+.ow-logo-lg { font-size:3rem; color:var(--ow-orange); display:block; margin-bottom:.5rem; }
+
+/* ── Cards ────────────────────────────────────── */
+.card {
+  background-color: var(--ow-card-bg);
+  border-color: var(--ow-border) !important;
+  color: var(--text-main);
+}
+.card-text, .card-body p { color: var(--text-muted); }
+.ow-card-header {
+  background: linear-gradient(90deg, #2a2e4a, #1e2133);
+  border-bottom: 1px solid var(--ow-border);
+  color: #ffffff;
+}
+
+/* ── Hero Banner ──────────────────────────────── */
+.ow-hero-banner {
+  background: linear-gradient(135deg,#1a1c2e 0%,#2d1b4e 50%,#1a2040 100%);
+  border: 1px solid #3a2d60;
+  position: relative;
+  overflow: hidden;
+}
+.ow-hero-banner::before {
+  content:"⬡";
+  position:absolute;
+  font-size:18rem;
+  color:rgba(249,158,26,.04);
+  right:-2rem; top:-4rem;
+  pointer-events:none;
+}
+.ow-hero-banner h1,
+.ow-hero-banner .lead { color:#ffffff !important; }
+.text-white-75 { color:rgba(255,255,255,.85); }
+
+/* ── Role Cards (home) ────────────────────────── */
+.ow-role-card {
+  background: var(--ow-card-bg);
+  border: 1px solid var(--ow-border);
+  transition: transform .2s, border-color .2s, box-shadow .2s;
+  color: var(--text-main);
+  cursor: pointer;
+}
+.ow-role-card:hover { transform: translateY(-6px); }
+.ow-role-card.tank:hover   { border-color:#4a9eff; box-shadow:0 8px 24px rgba(74,158,255,.2); }
+.ow-role-card.damage:hover { border-color:#ff4a4a; box-shadow:0 8px 24px rgba(255,74,74,.2); }
+.ow-role-card.support:hover{ border-color:#4aff8c; box-shadow:0 8px 24px rgba(74,255,140,.2); }
+.ow-role-card h5 { color:#ffffff; }
+.ow-role-card p  { color:var(--text-muted); }
+
+/* OW2 Role Icons — SVG inline via background */
+.role-icon-ow {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 12px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  filter: brightness(0) invert(1);   /* white icon */
+  opacity: .9;
+}
+.role-icon-tank    { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4 L8 16 L8 34 C8 47 18 57 32 60 C46 57 56 47 56 34 L56 16 Z' fill='white'/%3E%3C/svg%3E"); }
+.role-icon-damage  { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='10' y='4' width='12' height='40' rx='4' fill='white'/%3E%3Crect x='26' y='4' width='12' height='40' rx='4' fill='white'/%3E%3Crect x='42' y='4' width='12' height='40' rx='4' fill='white'/%3E%3Crect x='8'  y='44' width='48' height='8' rx='3' fill='white'/%3E%3Crect x='8'  y='52' width='48' height='8' rx='3' fill='white'/%3E%3C/svg%3E"); }
+.role-icon-support { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='26' y='4'  width='12' height='56' rx='5' fill='white'/%3E%3Crect x='4'  y='26' width='56' height='12' rx='5' fill='white'/%3E%3C/svg%3E"); }
+
+/* ── Hero Cards ───────────────────────────────── */
+.hero-card { transition:transform .2s, box-shadow .2s; }
+.hero-card:hover {
+  transform:translateY(-4px);
+  box-shadow:0 8px 24px rgba(249,158,26,.2) !important;
+}
+
+/* FIXED: increased height, center position so faces show properly */
+.hero-card-img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  object-position: center top;
+  background: #1a1c2e;
+  display: block;
+}
+.hero-thumb {
+  width: 100%;
+  height: 130px;
+  object-fit: cover;
+  object-position: center top;
+  background: #1a1c2e;
+  display: block;
+}
+.hero-thumb-placeholder,
+.hero-placeholder {
+  height: 200px;
+  background: #1e2133 !important;
+}
+.hero-detail-img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+/* ── Role Badges ──────────────────────────────── */
+.role-badge-tank    { background:#1a4a8a; color:#c8e4ff; }
+.role-badge-damage  { background:#8a1a1a; color:#ffcccc; }
+.role-badge-support { background:#1a6a2a; color:#ccffcc; }
+
+/* ── Ability Cards ────────────────────────────── */
+.ability-card { border-left:3px solid var(--ow-border) !important; }
+.ability-card .card-body p { color:var(--text-muted); }
+.ability-passive   { border-left-color:#888 !important; }
+.ability-primary   { border-left-color:#4a9eff !important; }
+.ability-secondary { border-left-color:var(--ow-orange) !important; }
+.ability-ultimate  { border-left-color:#a855f7 !important; }
+.ability-badge-passive   { background:#555;    color:#ddd; }
+.ability-badge-primary   { background:#1a4a8a; color:#c8e4ff; }
+.ability-badge-secondary { background:#8a5a00; color:#ffe0aa; }
+.ability-badge-ultimate  { background:#5a1a8a; color:#e8c8ff; }
+
+/* ── Team Slots (builder) ─────────────────────── */
+.team-slot { border:1px solid var(--ow-border); transition:background .2s; }
+.team-slot.filled { background:rgba(249,158,26,.08); border-color:var(--ow-orange); }
+.team-slot.empty  { background:transparent; opacity:.55; }
+.slot-number { width:20px; text-align:center; font-size:.85rem; color:var(--text-muted); }
+.slot-avatar {
+  width:42px; height:42px;
+  object-fit:cover; object-position:center top;
+  flex-shrink:0; border-radius:50%;
+}
+.slot-avatar-placeholder { width:42px; height:42px; flex-shrink:0; font-size:.85rem; }
+
+/* ── Hero picker ──────────────────────────────── */
+.hero-pick-img {
+  height: 90px;
+  width: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+/* ── Team hero avatars ────────────────────────── */
+.team-hero-avatar {
+  width:48px; height:48px;
+  object-fit:cover; object-position:center top;
+  border:2px solid var(--ow-border);
+}
+
+/* ── Tables ───────────────────────────────────── */
+.table {
+  color:var(--text-main);
+  --bs-table-bg:transparent;
+  --bs-table-hover-bg:rgba(255,255,255,.04);
+  --bs-table-color:var(--text-main);
+}
+.table td, .table th { color:var(--text-main); }
+.table-dark {
+  --bs-table-bg:#1a1c2e;
+  --bs-table-color:#d0d8ff;
+}
+
+/* ── Forms ────────────────────────────────────── */
+.form-control, .form-select {
+  background-color:#1a1c2e;
+  border-color:var(--ow-border);
+  color:var(--text-main);
+}
+.form-control:focus, .form-select:focus {
+  background-color:#1e2133;
+  border-color:var(--ow-orange);
+  color:#ffffff;
+  box-shadow:0 0 0 3px rgba(249,158,26,.2);
+}
+.form-control::placeholder { color:#555; }
+.form-label  { color:#d0d4f0; font-weight:500; }
+.form-text   { color:var(--text-muted) !important; }
+.form-check-label { color:var(--text-main); }
+.input-group-text {
+  background:#1a1c2e;
+  border-color:var(--ow-border);
+  color:#aaa;
+}
+/* password toggle button */
+.input-group .btn-outline-secondary {
+  border-color: var(--ow-border);
+  color: #aaa;
+}
+.input-group .btn-outline-secondary:hover { color:#fff; background:rgba(255,255,255,.08); }
+
+/* ── Dropdown ─────────────────────────────────── */
+.dropdown-menu-dark {
+  background:var(--ow-dark);
+  border-color:var(--ow-border);
+}
+.dropdown-menu-dark .dropdown-item { color:var(--text-main); }
+.dropdown-menu-dark .dropdown-item:hover { background:rgba(255,255,255,.08); }
+
+/* ── Alerts ───────────────────────────────────── */
+.alert { border-radius:.5rem; }
+
+/* ── Breadcrumb ───────────────────────────────── */
+.breadcrumb-item a { color:var(--ow-orange); text-decoration:none; }
+.breadcrumb-item a:hover { text-decoration:underline; }
+.breadcrumb-item.active { color:var(--text-muted); }
+.breadcrumb-item + .breadcrumb-item::before { color:#555; }
+
+/* ── Footer ───────────────────────────────────── */
+.ow-footer {
+  background:var(--ow-dark);
+  border-top:1px solid var(--ow-border);
+  margin-top:auto;
+}
+.ow-footer p, .ow-footer a, .ow-footer .text-muted { color:#8890b8 !important; }
+.ow-footer a:hover { color:var(--ow-orange) !important; }
+
+/* ── Buttons ──────────────────────────────────── */
+.btn-warning { color:#111; font-weight:600; }
+.btn-warning:hover { color:#000; }
+
+/* ── List groups ──────────────────────────────── */
+.list-group-item {
+  background:transparent;
+  border-color:var(--ow-border);
+  color:var(--text-main);
+}
+
+/* ── Definition lists (profile) ──────────────── */
+dt { color:var(--text-muted); font-weight:500; }
+dd { color:var(--text-main); }
+
+/* ── Modals ───────────────────────────────────── */
+.modal-content {
+  background:var(--ow-card-bg);
+  border-color:var(--ow-border);
+  color:var(--text-main);
+}
+.modal-header { border-bottom-color:var(--ow-border); }
+.modal-footer { border-top-color:var(--ow-border); }
+.modal-title  { color:#ffffff; }
+
+/* ── Badges ───────────────────────────────────── */
+.badge.bg-light { color:#222 !important; }
+
+/* ── Responsive ───────────────────────────────── */
+@media (max-width:576px) {
+  .ow-hero-banner { padding:2rem 1.5rem !important; }
+  .ow-hero-banner h1 { font-size:1.8rem; }
+  .hero-card-img { height:160px; }
+}

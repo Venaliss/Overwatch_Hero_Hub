@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+{% block title %}Overwatch Hero Hub — Главная{% endblock %}
+
+{% block content %}
+<!-- Hero Banner -->
+<div class="ow-hero-banner rounded-4 p-5 mb-5 text-center">
+    <h1 class="display-4 fw-bold text-white mb-3">
+        <span class="ow-logo-lg">⬡</span>Overwatch Hero Hub
+    </h1>
+    <p class="lead text-white-75 mb-4">База знаний по героям Overwatch и конструктор команд</p>
+    <div class="d-flex justify-content-center gap-3 flex-wrap">
+        <a href="{{ url_for('heroes.index') }}" class="btn btn-warning btn-lg px-4">
+            <i class="bi bi-shield-fill me-2"></i>Все герои
+        </a>
+        <a href="{{ url_for('teams.builder') }}" class="btn btn-outline-light btn-lg px-4">
+            <i class="bi bi-people-fill me-2"></i>Собрать команду
+        </a>
+    </div>
+</div>
+
+<!-- Role Quick-Filter -->
+<div class="row g-3 mb-5">
+    <div class="col-12"><h4 class="fw-bold mb-3">Выбрать по роли</h4></div>
+    <div class="col-md-4">
+        <a href="{{ url_for('heroes.by_role', role_name='Tank') }}" class="card ow-role-card tank h-100 text-decoration-none">
+            <div class="card-body text-center py-4">
+                <div class="role-icon-ow role-icon-tank mx-auto"></div>
+                <h5 class="fw-bold">Танки</h5>
+                <p class="small mb-0">Создают пространство для команды</p>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-4">
+        <a href="{{ url_for('heroes.by_role', role_name='Damage') }}" class="card ow-role-card damage h-100 text-decoration-none">
+            <div class="card-body text-center py-4">
+                <div class="role-icon-ow role-icon-damage mx-auto"></div>
+                <h5 class="fw-bold">Бойцы</h5>
+                <p class="small mb-0">Наносят основной урон</p>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-4">
+        <a href="{{ url_for('heroes.by_role', role_name='Support') }}" class="card ow-role-card support h-100 text-decoration-none">
+            <div class="card-body text-center py-4">
+                <div class="role-icon-ow role-icon-support mx-auto"></div>
+                <h5 class="fw-bold">Поддержка</h5>
+                <p class="small mb-0">Лечат и усиливают союзников</p>
+            </div>
+        </a>
+    </div>
+</div>
+
+<!-- Popular Heroes -->
+<div class="mb-5">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4 class="fw-bold mb-0">Популярные герои</h4>
+        <a href="{{ url_for('heroes.index') }}" class="btn btn-sm btn-outline-secondary">
+            Все герои <i class="bi bi-arrow-right"></i>
+        </a>
+    </div>
+    {% if heroes %}
+    <div class="row g-3">
+        {% for hero in heroes %}
+        <div class="col-sm-6 col-md-4 col-lg-2">
+            <a href="{{ url_for('heroes.details', hero_id=hero.id) }}" class="text-decoration-none">
+                <div class="card hero-card h-100">
+                    {% if hero.image_url %}
+                    <img src="{{ hero.image_url }}" class="hero-thumb" alt="{{ hero.name }}">
+                    {% else %}
+                    <div class="hero-thumb d-flex align-items-center justify-content-center" style="background:#1e2133">
+                        <i class="bi bi-person-fill text-secondary" style="font-size:2.5rem"></i>
+                    </div>
+                    {% endif %}
+                    <div class="card-body p-2 text-center">
+                        <p class="mb-0 fw-bold small text-white">{{ hero.name }}</p>
+                        <span class="badge role-badge-{{ hero.role.value.lower() }} mt-1">{{ hero.role.value }}</span>
+                    </div>
+                </div>
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="text-center py-4" style="color:var(--text-muted)">
+        <i class="bi bi-shield" style="font-size:2.5rem"></i>
+        <p class="mt-2">Герои ещё не добавлены. <a href="{{ url_for('account.login') }}" style="color:var(--ow-orange)">Войдите</a> как администратор, чтобы добавить героев.</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

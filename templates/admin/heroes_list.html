@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% block title %}Герои — Администратор{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold mb-0"><i class="bi bi-shield-fill me-2 text-warning"></i>Герои</h2>
+    <a href="{{ url_for('admin.hero_create') }}" class="btn btn-warning">
+        <i class="bi bi-plus-lg me-1"></i>Добавить героя
+    </a>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th><th>Имя</th><th>Роль</th><th>Сложность</th>
+                    <th>HP</th><th>Способностей</th><th>Действия</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for hero in heroes %}
+                <tr>
+                    <td class="text-muted">{{ hero.id }}</td>
+                    <td>
+                        <a href="{{ url_for('heroes.details', hero_id=hero.id) }}"
+                           class="fw-semibold text-decoration-none" style="color:var(--ow-orange)">
+                            {{ hero.name }}
+                        </a>
+                    </td>
+                    <td><span class="badge role-badge-{{ hero.role.value.lower() }}">{{ hero.role.value }}</span></td>
+                    <td>{% for i in range(hero.difficulty) %}<i class="bi bi-star-fill text-warning small"></i>{% endfor %}</td>
+                    <td>{{ hero.health + hero.armor + hero.shield }}</td>
+                    <td>
+                        <span class="badge bg-secondary">{{ hero.abilities.count() }}</span>
+                    </td>
+                    <td>
+                        <div class="d-flex gap-1 flex-wrap">
+                            <a href="{{ url_for('admin.abilities_list', hero_id=hero.id) }}"
+                               class="btn btn-sm btn-outline-info py-0 px-2" title="Способности">
+                                <i class="bi bi-lightning-fill"></i>
+                            </a>
+                            <a href="{{ url_for('admin.hero_edit', hero_id=hero.id) }}"
+                               class="btn btn-sm btn-outline-warning py-0 px-2" title="Редактировать">
+                                <i class="bi bi-pencil-fill"></i>
+                            </a>
+                            <form action="{{ url_for('admin.hero_delete', hero_id=hero.id) }}" method="post"
+                                  onsubmit="return confirm('Удалить героя {{ hero.name }}?')">
+                                <button class="btn btn-sm btn-outline-danger py-0 px-2" title="Удалить">
+                                    <i class="bi bi-trash-fill"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="7" class="text-center py-4">
+                        Героев нет. <a href="{{ url_for('admin.hero_create') }}">Добавить первого</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

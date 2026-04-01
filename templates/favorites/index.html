@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block title %}Избранное — Overwatch Hero Hub{% endblock %}
+
+{% block content %}
+<h2 class="fw-bold mb-4"><i class="bi bi-star-fill me-2 text-warning"></i>Избранные герои</h2>
+
+{% if favorites %}
+<div class="row g-3">
+    {% for fav in favorites %}
+    {% set hero = fav.hero %}
+    <div class="col-sm-6 col-md-4 col-lg-3">
+        <div class="card h-100 shadow-sm border-0 hero-card">
+            {% if hero.image_url %}
+            <img src="{{ hero.image_url }}" class="card-img-top hero-card-img" alt="{{ hero.name }}">
+            {% else %}
+            <div class="hero-card-img hero-placeholder d-flex align-items-center justify-content-center">
+                <i class="bi bi-person-fill text-secondary" style="font-size:3rem"></i>
+            </div>
+            {% endif %}
+            <div class="card-body py-2">
+                <h6 class="fw-bold mb-1">{{ hero.name }}</h6>
+                <span class="badge role-badge-{{ hero.role.value.lower() }}">{{ hero.role.value }}</span>
+                <p class="text-muted small mt-2 mb-0">
+                    <i class="bi bi-clock me-1"></i>{{ fav.added_at.strftime('%d.%m.%Y') }}
+                </p>
+            </div>
+            <div class="card-footer bg-transparent d-flex gap-2">
+                <a href="{{ url_for('heroes.details', hero_id=hero.id) }}" class="btn btn-sm btn-outline-warning flex-fill">
+                    <i class="bi bi-info-circle"></i>
+                </a>
+                <form action="{{ url_for('favorites.remove', hero_id=hero.id) }}" method="post">
+                    <button type="submit" class="btn btn-sm btn-outline-danger" title="Убрать из избранного">
+                        <i class="bi bi-star-fill"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="text-center py-5 text-muted">
+    <i class="bi bi-star" style="font-size:3rem"></i>
+    <p class="mt-3 fs-5">У вас пока нет избранных героев.</p>
+    <a href="{{ url_for('heroes.index') }}" class="btn btn-warning">Перейти к героям</a>
+</div>
+{% endif %}
+{% endblock %}

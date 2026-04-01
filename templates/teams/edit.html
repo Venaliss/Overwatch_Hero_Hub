@@ -1,0 +1,183 @@
+{% extends 'base.html' %}
+{% block title %}Редактировать: {{ team.name }} — Overwatch Hero Hub{% endblock %}
+
+{% block content %}
+<nav aria-label="breadcrumb" class="mb-3">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{{ url_for('teams.my_teams') }}">Мои команды</a></li>
+        <li class="breadcrumb-item active">Редактировать: {{ team.name }}</li>
+    </ol>
+</nav>
+
+<h2 class="fw-bold mb-1"><i class="bi bi-pencil-fill me-2 text-warning"></i>Редактирование команды</h2>
+<p style="color:var(--text-muted)" class="mb-4">Измените состав и название команды. Правила те же: 5 героев, не более 2 одной роли.</p>
+
+<div class="row g-4">
+    <!-- Left: current roster -->
+    <div class="col-lg-4">
+        <div class="card shadow border-0 sticky-top" style="top:80px">
+            <div class="card-header ow-card-header d-flex justify-content-between align-items-center">
+                <span class="fw-bold">Состав команды</span>
+                <span class="badge bg-warning text-dark">{{ editor_heroes|length }}/5</span>
+            </div>
+            <div class="card-body p-2">
+                {% for i in range(5) %}
+                <div class="team-slot d-flex align-items-center gap-2 p-2 rounded mb-1
+                    {% if i < editor_heroes|length %}filled{% else %}empty{% endif %}">
+                    <div class="slot-number text-muted fw-bold">{{ i+1 }}</div>
+                    {% if i < editor_heroes|length %}
+                        {% set h = editor_heroes[i] %}
+                        {% if h.image_url %}
+                        <img src="{{ h.image_url }}" class="slot-avatar" alt="{{ h.name }}">
+                        {% else %}
+                        <div class="slot-avatar slot-avatar-placeholder bg-secondary d-flex align-items-center justify-content-center">
+                            <i class="bi bi-person-fill text-white"></i>
+                        </div>
+                        {% endif %}
+                        <div class="flex-grow-1">
+                            <div class="fw-semibold small text-white">{{ h.name }}</div>
+                            <span class="badge role-badge-{{ h.role.value.lower() }} small">{{ h.role.value }}</span>
+                        </div>
+                        <form action="{{ url_for('teams.edit_remove', team_id=team.id, hero_id=h.id) }}" method="post">
+                            <button class="btn btn-sm btn-outline-danger py-0 px-1" title="Убрать">
+                                <i class="bi bi-x-lg"></i>
+                            </button>
+                        </form>
+                    {% else %}
+                        <div style="color:var(--text-muted)" class="small">— пусто —</div>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+
+            <!-- Save form -->
+            <div class="card-footer bg-transparent p-3">
+                {% if editor_heroes|length == 5 %}
+                <button class="btn btn-warning w-100 mb-2 fw-bold"
+                        data-bs-toggle="modal" data-bs-target="#saveEditModal">
+                    <i class="bi bi-save-fill me-1"></i>Сохранить изменения
+                </button>
+                {% else %}
+                <button class="btn btn-secondary w-100 mb-2" disabled>
+                    Нужно ещё {{ 5 - editor_heroes|length }}
+                    {% set left = 5 - editor_heroes|length %}
+                    {{ 'героя' if left in [2,3,4] else 'герой' if left == 1 else 'героев' }}
+                </button>
+                {% endif %}
+                <form action="{{ url_for('teams.edit_cancel', team_id=team.id) }}" method="post">
+                    <button type="submit" class="btn btn-outline-secondary w-100 btn-sm">
+                        <i class="bi bi-x-circle me-1"></i>Отменить
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right: hero picker -->
+    <div class="col-lg-8">
+        <div class="mb-3">
+            <input type="text" id="heroSearch" class="form-control" placeholder="Поиск героя...">
+        </div>
+        <div class="d-flex gap-2 mb-3 flex-wrap">
+            <button class="btn btn-sm btn-outline-secondary role-filter-btn active" data-role="all">Все</button>
+            <button class="btn btn-sm btn-outline-primary role-filter-btn" data-role="Tank">Танки</button>
+            <button class="btn btn-sm btn-outline-danger role-filter-btn" data-role="Damage">Бойцы</button>
+            <button class="btn btn-sm btn-outline-success role-filter-btn" data-role="Support">Поддержка</button>
+        </div>
+        <div class="row g-3" id="heroPicker">
+            {% for hero in all_heroes %}
+            <div class="col-sm-6 col-md-4 hero-pick-item"
+                 data-role="{{ hero.role.value }}"
+                 data-name="{{ hero.name.lower() }}">
+                <div class="card h-100 {% if hero.id in editor_ids %}border-warning{% endif %}">
+                    <div class="row g-0 align-items-center">
+                        {% if hero.image_url %}
+                        <div class="col-4">
+                            <img src="{{ hero.image_url }}" class="img-fluid rounded-start hero-pick-img" alt="{{ hero.name }}">
+                        </div>
+                        {% endif %}
+                        <div class="{{ 'col-8' if hero.image_url else 'col-12' }}">
+                            <div class="card-body py-2 px-3">
+                                <h6 class="mb-1 fw-bold text-white">{{ hero.name }}</h6>
+                                <span class="badge role-badge-{{ hero.role.value.lower() }} small mb-2">{{ hero.role.value }}</span>
+                                <div>
+                                    {% if hero.id in editor_ids %}
+                                    <span class="badge bg-warning text-dark">
+                                        <i class="bi bi-check-lg"></i> В команде
+                                    </span>
+                                    {% else %}
+                                    <form action="{{ url_for('teams.edit_add', team_id=team.id, hero_id=hero.id) }}" method="post">
+                                        <button class="btn btn-sm btn-outline-warning">
+                                            <i class="bi bi-plus-lg"></i> Добавить
+                                        </button>
+                                    </form>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<!-- Save modal -->
+<div class="modal fade" id="saveEditModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title fw-bold">Сохранить изменения</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form action="{{ url_for('teams.edit_save', team_id=team.id) }}" method="post">
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Название команды *</label>
+                        <input type="text" name="team_name" class="form-control"
+                               value="{{ team.name }}" required maxlength="100">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Описание</label>
+                        <textarea name="description" class="form-control" rows="3">{{ team.description or '' }}</textarea>
+                    </div>
+                    <div class="form-check">
+                        <input type="checkbox" name="is_public" class="form-check-input"
+                               id="isPublicEdit" {% if team.is_public %}checked{% endif %}>
+                        <label class="form-check-label" for="isPublicEdit">Публичная команда</label>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button>
+                    <button type="submit" class="btn btn-warning fw-bold">
+                        <i class="bi bi-save-fill me-1"></i>Сохранить
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.getElementById('heroSearch').addEventListener('input', function () {
+    const q = this.value.toLowerCase();
+    document.querySelectorAll('.hero-pick-item').forEach(el => {
+        el.style.display = el.dataset.name.includes(q) ? '' : 'none';
+    });
+});
+
+document.querySelectorAll('.role-filter-btn').forEach(btn => {
+    btn.addEventListener('click', function () {
+        document.querySelectorAll('.role-filter-btn').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        const role = this.dataset.role;
+        document.querySelectorAll('.hero-pick-item').forEach(el => {
+            el.style.display = (role === 'all' || el.dataset.role === role) ? '' : 'none';
+        });
+    });
+});
+</script>
+{% endblock %}
